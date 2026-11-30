@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centered spinner for `AsyncValue.loading`.
+/// Compact progress with a quiet content preview when space permits.
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key, this.label});
 
@@ -8,16 +8,51 @@ class LoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final showPreview = MediaQuery.sizeOf(context).height >= 560;
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const CircularProgressIndicator(),
-          if (label != null) ...[
-            const SizedBox(height: 12),
-            Text(label!, style: Theme.of(context).textTheme.bodyMedium),
-          ],
-        ],
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Semantics(
+            label: label ?? 'Loading',
+            liveRegion: true,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              if (showPreview) ...[
+                ExcludeSemantics(
+                    child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(20)),
+                  child: const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _SkeletonLine(width: double.infinity, height: 80),
+                        SizedBox(height: 20),
+                        _SkeletonLine(width: 180, height: 14),
+                        SizedBox(height: 10),
+                        _SkeletonLine(width: double.infinity, height: 10),
+                        SizedBox(height: 8),
+                        _SkeletonLine(width: 140, height: 10),
+                      ]),
+                )),
+                const SizedBox(height: 24),
+              ],
+              const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2.5)),
+              if (label != null) ...[
+                const SizedBox(height: 12),
+                Text(label!,
+                    style: theme.textTheme.bodyMedium,
+                    textAlign: TextAlign.center),
+              ],
+            ]),
+          ),
+        ),
       ),
     );
   }
@@ -34,13 +69,13 @@ class ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.cloud_off_outlined,
-                size: 48, color: theme.colorScheme.outline),
+                size: 48, color: theme.colorScheme.onSurfaceVariant),
             const SizedBox(height: 12),
             Text('Something went wrong',
                 style: theme.textTheme.titleMedium,
@@ -48,7 +83,7 @@ class ErrorView extends StatelessWidget {
             const SizedBox(height: 4),
             Text(message,
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.outline),
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 textAlign: TextAlign.center),
             if (onRetry != null) ...[
               const SizedBox(height: 16),
@@ -84,19 +119,19 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest
-                    .withValues(alpha: 0.5),
+                color: theme.colorScheme.secondaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 34, color: theme.colorScheme.outline),
+              child: Icon(icon,
+                  size: 34, color: theme.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 16),
             Text(title,
@@ -106,7 +141,7 @@ class EmptyState extends StatelessWidget {
               const SizedBox(height: 6),
               Text(message!,
                   style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.outline),
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   textAlign: TextAlign.center),
             ],
             if (action != null) ...[
@@ -118,4 +153,18 @@ class EmptyState extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SkeletonLine extends StatelessWidget {
+  const _SkeletonLine({required this.width, required this.height});
+  final double width;
+  final double height;
+  @override
+  Widget build(BuildContext context) => Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(8)),
+      );
 }

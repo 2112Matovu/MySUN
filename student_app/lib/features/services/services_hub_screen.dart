@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mysun_app/data/models/accommodation_listing.dart';
 import 'package:mysun_app/providers/accommodation_providers.dart';
 import 'package:mysun_app/providers/auth_provider.dart';
+import 'package:mysun_app/features/services/accommodation_filter_sheet.dart';
 import 'package:mysun_app/features/services/campus_services_section.dart';
 import 'package:mysun_app/features/transport/transport_screen.dart';
 import 'package:mysun_app/widgets/accommodation_card.dart';
@@ -14,7 +15,8 @@ enum _Service { transport, accommodation, campus }
 
 /// §4.3 Services Hub — extensible services framework (§6). Transport and
 /// Accommodation are both live; new services slot in the same way.
-final _selectedServiceProvider = StateProvider<_Service>((ref) => _Service.transport);
+final _selectedServiceProvider =
+    StateProvider<_Service>((ref) => _Service.transport);
 
 class ServicesHubScreen extends ConsumerWidget {
   const ServicesHubScreen({super.key});
@@ -44,7 +46,7 @@ class ServicesHubScreen extends ConsumerWidget {
       body: Column(
         children: [
           SizedBox(
-            height: 44,
+            height: 32 + 48 * MediaQuery.textScalerOf(context).scale(1),
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -96,8 +98,21 @@ class _AccommodationSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final filter = ref.watch(accommodationTypeFilterProvider);
+    final filters = ref.watch(accommodationFiltersProvider);
     final listings = ref.watch(accommodationsProvider);
+    final notifier = ref.read(accommodationFiltersProvider.notifier);
+    final theme = Theme.of(context);
+    final active = filters.activeCount;
+
+    Widget typeChip(String label, AccommodationType? type) => Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: ChoiceChip(
+            label: Text(label),
+            selected: filters.type == type,
+            onSelected: (_) =>
+                notifier.state = filters.copyWith(type: () => type),
+          ),
+        );
 
     return RefreshIndicator(
       onRefresh: () async {
@@ -108,33 +123,74 @@ class _AccommodationSection extends ConsumerWidget {
         slivers: [
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 44,
+              height: 32 + 48 * MediaQuery.textScalerOf(context).scale(1),
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
                 children: [
-                  ChoiceChip(
-                    label: const Text('All'),
-                    selected: filter == null,
-                    onSelected: (_) => ref
-                        .read(accommodationTypeFilterProvider.notifier)
-                        .state = null,
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Badge(
+                      isLabelVisible: active > 0,
+                      label: Text('$active'),
+                      child: FilterChip(
+                        avatar: const Icon(Icons.tune, size: 18),
+                        label: const Text('Filters'),
+                        selected: active > 0,
+                        showCheckmark: false,
+                        onSelected: (_) async {
+                          final next =
+                              await showAccommodationFilterSheet(context, filters);
+                          if (next != null) notifier.state = next;
+                        },
+                      ),
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  ChoiceChip(
-                    label: const Text('Hostels'),
-                    selected: filter == AccommodationType.hostel,
-                    onSelected: (_) => ref
-                        .read(accommodationTypeFilterProvider.notifier)
-                        .state = AccommodationType.hostel,
+                  typeChip('All', null),
+                  typeChip('Hostels', AccommodationType.hostel),
+                  typeChip('Rentals', AccommodationType.rental),
+                ],
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 2, 8, 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      listings.maybeWhen(
+                        data: (items) => items.length == 1
+                            ? '1 place'
+                            : '${items.length} places',
+                        orElse: () => '',
+                      ),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant),
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  ChoiceChip(
-                    label: const Text('Rentals'),
-                    selected: filter == AccommodationType.rental,
-                    onSelected: (_) => ref
-                        .read(accommodationTypeFilterProvider.notifier)
-                        .state = AccommodationType.rental,
+                  PopupMenuButton<AccommodationSort>(
+                    tooltip: 'Sort',
+                    initialValue: filters.sort,
+                    onSelected: (s) => notifier.state = filters.copyWith(sort: s),
+                    itemBuilder: (context) => [
+                      for (final s in AccommodationSort.values)
+                        PopupMenuItem(value: s, child: Text(s.label)),
+                    ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.sort, size: 18),
+                          const SizedBox(width: 6),
+                          Text(filters.sort.label,
+                              style: theme.textTheme.labelLarge),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -154,13 +210,26 @@ class _AccommodationSection extends ConsumerWidget {
             ),
             data: (items) {
               if (items.isEmpty) {
-                return const SliverFillRemaining(
+                final filtered = active > 0 || filters.type != null;
+                return SliverFillRemaining(
                   hasScrollBody: false,
-                  child: EmptyState(
-                    icon: Icons.home_outlined,
-                    title: 'No listings yet',
-                    message: 'Publishers can add hostels and rentals here.',
-                  ),
+                  child: filtered
+                      ? EmptyState(
+                          icon: Icons.filter_alt_off_outlined,
+                          title: 'No places match',
+                          message: 'Try a wider budget or fewer filters.',
+                          action: OutlinedButton(
+                            onPressed: () => notifier.state =
+                                const AccommodationFilters(),
+                            child: const Text('Clear filters'),
+                          ),
+                        )
+                      : const EmptyState(
+                          icon: Icons.home_outlined,
+                          title: 'No listings yet',
+                          message:
+                              'Publishers can add hostels and rentals here.',
+                        ),
                 );
               }
               return SliverList.builder(

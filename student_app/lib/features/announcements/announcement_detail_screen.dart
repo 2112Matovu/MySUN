@@ -30,9 +30,8 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                 tooltip: 'Bookmark',
                 icon: Icon(
                     saved ? Icons.bookmark : Icons.bookmark_border_outlined),
-                onPressed: () => ref
-                    .read(bookmarksProvider.notifier)
-                    .toggle(a.bookmarkKey),
+                onPressed: () =>
+                    ref.read(bookmarksProvider.notifier).toggle(a.bookmarkKey),
               );
             },
             orElse: () => const SizedBox.shrink(),
@@ -61,11 +60,14 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                 height: 210,
               ),
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 8,
                     children: [
                       CategoryBadge(a.category),
                       if (a.isImportant) ...[
@@ -96,21 +98,24 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                         ?.copyWith(fontWeight: FontWeight.w800, height: 1.25),
                   ),
                   const SizedBox(height: 12),
-                  Row(
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 8,
                     children: [
                       Icon(Icons.verified_outlined,
-                          size: 16, color: theme.colorScheme.outline),
+                          size: 16, color: theme.colorScheme.onSurfaceVariant),
                       const SizedBox(width: 6),
                       Text(a.publisherName,
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: theme.colorScheme.outline)),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant)),
                       const SizedBox(width: 12),
                       Icon(Icons.schedule,
-                          size: 15, color: theme.colorScheme.outline),
+                          size: 15, color: theme.colorScheme.onSurfaceVariant),
                       const SizedBox(width: 6),
                       Text(DateFmt.full(a.publishedAt),
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: theme.colorScheme.outline)),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant)),
                     ],
                   ),
                   const Divider(height: 32),
@@ -130,7 +135,8 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                       child: Row(
                         children: [
                           Icon(Icons.timer_outlined,
-                              size: 16, color: theme.colorScheme.outline),
+                              size: 16,
+                              color: theme.colorScheme.onSurfaceVariant),
                           const SizedBox(width: 8),
                           Text('Valid until ${DateFmt.full(a.expiresAt!)}',
                               style: theme.textTheme.bodySmall),

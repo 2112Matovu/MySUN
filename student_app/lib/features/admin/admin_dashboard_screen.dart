@@ -1,3 +1,5 @@
+import 'package:mysun_app/widgets/campus_identity_panel.dart';
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +21,6 @@ class AdminDashboardScreen extends ConsumerWidget {
     final isSuperAdmin = user.role == UserRole.admin;
     final analytics = ref.watch(adminAnalyticsProvider);
     final queue = ref.watch(moderationQueueProvider);
-    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(title: const Text('MySun Admin')),
@@ -29,14 +30,12 @@ class AdminDashboardScreen extends ConsumerWidget {
           ref.invalidate(moderationQueueProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           children: [
-            Text(user.name,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            Text(user.role.label,
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: theme.colorScheme.outline)),
+            CampusIdentityPanel(
+                title: user.name,
+                subtitle: user.role.label,
+                icon: Icons.admin_panel_settings_outlined),
             const SizedBox(height: 20),
             const _SectionLabel('SYSTEM HEALTH'),
             const SizedBox(height: 8),
@@ -60,7 +59,8 @@ class AdminDashboardScreen extends ConsumerWidget {
                       ),
                       _StatusRow(
                         label: 'Storage',
-                        value: '${a.storageUsedPercent.toStringAsFixed(0)}% used',
+                        value:
+                            '${a.storageUsedPercent.toStringAsFixed(0)}% used',
                         ok: a.storageUsedPercent < 85,
                       ),
                     ],
@@ -165,7 +165,8 @@ class _SectionLabel extends StatelessWidget {
 }
 
 class _StatusRow extends StatelessWidget {
-  const _StatusRow({required this.label, required this.value, required this.ok});
+  const _StatusRow(
+      {required this.label, required this.value, required this.ok});
   final String label;
   final String value;
   final bool ok;
@@ -177,7 +178,7 @@ class _StatusRow extends StatelessWidget {
       child: Row(
         children: [
           Icon(ok ? Icons.check_circle : Icons.error,
-              size: 16, color: ok ? Colors.green : Colors.red),
+              size: 16, color: ok ? AppColors.success : AppColors.danger),
           const SizedBox(width: 8),
           Expanded(child: Text(label)),
           Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -188,7 +189,8 @@ class _StatusRow extends StatelessWidget {
 }
 
 class _AdminLink extends StatelessWidget {
-  const _AdminLink({required this.icon, required this.label, required this.onTap});
+  const _AdminLink(
+      {required this.icon, required this.label, required this.onTap});
   final IconData icon;
   final String label;
   final VoidCallback onTap;

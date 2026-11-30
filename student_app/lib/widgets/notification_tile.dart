@@ -37,16 +37,15 @@ class NotificationTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
-          color: unread
-              ? theme.colorScheme.primary.withValues(alpha: 0.04)
-              : null,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          color:
+              unread ? theme.colorScheme.primary.withValues(alpha: 0.04) : null,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.secondaryContainer,
                   borderRadius: BorderRadius.circular(10),
@@ -84,8 +83,8 @@ class NotificationTile extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       notification.body,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -93,7 +92,7 @@ class NotificationTile extends StatelessWidget {
                     Text(
                       DateFmt.relative(notification.createdAt),
                       style: theme.textTheme.labelSmall
-                          ?.copyWith(color: theme.colorScheme.outline),
+                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),

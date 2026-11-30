@@ -1,3 +1,4 @@
+import 'package:mysun_app/widgets/sun_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -58,6 +59,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const SunMark(icon: Icons.person_add_alt_1_outlined),
+                    const SizedBox(height: 28),
                     TextFormField(
                       controller: _name,
                       decoration: const InputDecoration(
@@ -88,8 +91,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           icon: Icon(_obscure
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined),
-                          onPressed: () =>
-                              setState(() => _obscure = !_obscure),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
                       validator: (v) => (v == null || v.length < 8)
@@ -105,11 +107,13 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     FilledButton(
                       onPressed: auth.isSubmitting ? null : _submit,
                       child: auth.isSubmitting
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
                             )
                           : const Text('Create Account'),
                     ),
@@ -128,9 +132,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     OutlinedButton.icon(
                       onPressed: auth.isSubmitting
                           ? null
-                          : () => ref
-                              .read(authProvider.notifier)
-                              .loginWithGoogle(),
+                          : () =>
+                              ref.read(authProvider.notifier).loginWithGoogle(),
                       icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                       label: const Text('Sign up with Google'),
                     ),

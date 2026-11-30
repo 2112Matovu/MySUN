@@ -89,6 +89,8 @@ IconData notificationIcon(String type) {
       return Icons.alarm_outlined;
     case 'transport':
       return Icons.directions_bus_outlined;
+    case 'accommodation':
+      return Icons.home_work_outlined;
     case 'system':
     default:
       return Icons.info_outline;

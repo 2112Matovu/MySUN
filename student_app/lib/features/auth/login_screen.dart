@@ -1,3 +1,4 @@
+import 'package:mysun_app/widgets/sun_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -79,15 +80,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   onSubmitted: (_) => _submitCode(),
                 ),
                 if (auth.errorMessage != null)
-                  Text(auth.errorMessage!, style: TextStyle(color: theme.colorScheme.error)),
+                  Text(auth.errorMessage!,
+                      style: TextStyle(color: theme.colorScheme.error)),
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: auth.isSubmitting ? null : _submitCode,
                   child: auth.isSubmitting
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Theme.of(context).colorScheme.onPrimary))
                       : const Text('Verify'),
                 ),
               ],
@@ -98,7 +102,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
-  void _submitCode() => ref.read(authProvider.notifier).submitMfaCode(_code.text);
+  void _submitCode() =>
+      ref.read(authProvider.notifier).submitMfaCode(_code.text);
 
   @override
   Widget build(BuildContext context) {
@@ -118,8 +123,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(Icons.wb_sunny_rounded,
-                        size: 48, color: theme.colorScheme.primary),
+                    const SunMark(),
                     const SizedBox(height: 12),
                     Text(AppConstants.appName,
                         textAlign: TextAlign.center,
@@ -127,8 +131,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ?.copyWith(fontWeight: FontWeight.w800)),
                     Text('${AppConstants.university} Campus Companion',
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: theme.colorScheme.outline)),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant)),
                     const SizedBox(height: 32),
                     TextFormField(
                       controller: _email,
@@ -152,8 +156,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           icon: Icon(_obscure
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined),
-                          onPressed: () =>
-                              setState(() => _obscure = !_obscure),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
                       validator: (v) => (v == null || v.isEmpty)
@@ -185,19 +188,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     if (auth.errorMessage != null) ...[
                       const SizedBox(height: 4),
                       Text(auth.errorMessage!,
-                          style:
-                              TextStyle(color: theme.colorScheme.error)),
+                          style: TextStyle(color: theme.colorScheme.error)),
                       const SizedBox(height: 8),
                     ],
                     const SizedBox(height: 8),
                     FilledButton(
                       onPressed: auth.isSubmitting ? null : _submit,
                       child: auth.isSubmitting
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
                             )
                           : const Text('Sign In'),
                     ),
@@ -228,9 +232,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     OutlinedButton.icon(
                       onPressed: auth.isSubmitting
                           ? null
-                          : () => ref
-                              .read(authProvider.notifier)
-                              .loginWithGoogle(),
+                          : () =>
+                              ref.read(authProvider.notifier).loginWithGoogle(),
                       icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                       label: const Text('Sign in with Google'),
                     ),

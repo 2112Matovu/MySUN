@@ -1,10 +1,17 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import 'package:mysun_app/core/constants/categories.dart';
 import 'package:mysun_app/data/models/transport_provider.dart';
 
 class TransportCard extends StatelessWidget {
-  const TransportCard(this.provider, {super.key, this.onCall, this.onTap, this.onToggleVerified, this.onRate, this.onBook});
+  const TransportCard(this.provider,
+      {super.key,
+      this.onCall,
+      this.onTap,
+      this.onToggleVerified,
+      this.onRate,
+      this.onBook});
 
   final TransportProvider provider;
   final VoidCallback? onCall;
@@ -21,11 +28,11 @@ class TransportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Card(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -51,8 +58,8 @@ class TransportCard extends StatelessWidget {
                             Flexible(
                               child: Text(
                                 provider.name,
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                    fontWeight: FontWeight.w700),
+                                style: theme.textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.w700),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -65,23 +72,26 @@ class TransportCard extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 2),
-                        Row(
+                        Wrap(
+                          spacing: 4,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Icon(Icons.star_rounded,
-                                size: 15, color: Colors.amber.shade600),
+                            const Icon(Icons.star_rounded,
+                                size: 15, color: AppColors.brandSunDeep),
                             const SizedBox(width: 3),
                             Text(
                               '${provider.rating.toStringAsFixed(1)} '
                               '(${provider.ratingCount})',
                               style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.outline),
+                                  color: theme.colorScheme.onSurfaceVariant),
                             ),
                             const SizedBox(width: 8),
                             Text(
                               provider.serviceType[0].toUpperCase() +
                                   provider.serviceType.substring(1),
                               style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.outline),
+                                  color: theme.colorScheme.onSurfaceVariant),
                             ),
                           ],
                         ),
@@ -95,13 +105,14 @@ class TransportCard extends StatelessWidget {
                 Row(
                   children: [
                     Icon(Icons.access_time,
-                        size: 14, color: theme.colorScheme.outline),
+                        size: 14, color: theme.colorScheme.onSurfaceVariant),
                     const SizedBox(width: 6),
-                    Text(
+                    Expanded(
+                        child: Text(
                       provider.operatingHours!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant),
-                    ),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    )),
                   ],
                 ),
               ],
@@ -120,8 +131,7 @@ class TransportCard extends StatelessWidget {
                               .withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(999),
                         ),
-                        child: Text(area,
-                            style: theme.textTheme.labelSmall),
+                        child: Text(area, style: theme.textTheme.labelSmall),
                       ),
                   ],
                 ),
@@ -179,7 +189,7 @@ class TransportCard extends StatelessWidget {
                     icon: const Icon(Icons.call, size: 18),
                     label: const Text('Call'),
                     style: FilledButton.styleFrom(
-                      minimumSize: const Size(0, 38),
+                      minimumSize: const Size(48, 48),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                     ),
                   ),

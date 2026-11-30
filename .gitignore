@@ -9,3 +9,9 @@ Thumbs.db
 fcm-service-account*.json
 *-firebase-adminsdk-*.json
 google-services.json
+
+# Local scratch files (not part of the project)
+/server/
+/.codex/
+/Screenshot*.png
+web_app/next.log

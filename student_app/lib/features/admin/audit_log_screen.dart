@@ -60,7 +60,9 @@ class _AuditTile extends StatelessWidget {
       case 'content_removed':
         return '"${d['title'] ?? ''}" - ${d['reason'] ?? ''}';
       case 'verify_toggle':
-        return d['is_verified'] == true ? 'Marked verified' : 'Verification removed';
+        return d['is_verified'] == true
+            ? 'Marked verified'
+            : 'Verification removed';
       case 'users_exported':
         return '${d['count']} users';
       default:

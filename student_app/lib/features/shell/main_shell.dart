@@ -80,14 +80,21 @@ class MainShell extends ConsumerWidget {
         ),
     ];
 
-    final selected = tabs.indexWhere((t) => t.branchIndex == navigationShell.currentIndex);
+    final selected =
+        tabs.indexWhere((t) => t.branchIndex == navigationShell.currentIndex);
 
     final scaffold = Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selected < 0 ? 0 : selected,
-        onDestinationSelected: (i) => _go(tabs[i].branchIndex),
-        destinations: [for (final t in tabs) t.destination],
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+            border: Border(
+                top: BorderSide(
+                    color: Theme.of(context).colorScheme.outlineVariant))),
+        child: NavigationBar(
+          selectedIndex: selected < 0 ? 0 : selected,
+          onDestinationSelected: (i) => _go(tabs[i].branchIndex),
+          destinations: [for (final t in tabs) t.destination],
+        ),
       ),
     );
     // Admin sessions time out after 30 idle minutes (NFR-SEC-09).

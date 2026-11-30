@@ -59,9 +59,11 @@ Future<void> _exportCsv(BuildContext context, WidgetRef ref) async {
     final csv = await ref.read(adminRepositoryProvider).exportUsersCsv();
     await Clipboard.setData(ClipboardData(text: csv));
     messenger.showSnackBar(const SnackBar(
-        content: Text('User list copied as CSV. Paste it into a spreadsheet.')));
+        content:
+            Text('User list copied as CSV. Paste it into a spreadsheet.')));
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text("Couldn't export users: $e")));
+    messenger
+        .showSnackBar(SnackBar(content: Text("Couldn't export users: $e")));
   }
 }
 
@@ -78,7 +80,7 @@ class _UserList extends ConsumerWidget {
       data: (items) => items.isEmpty
           ? const EmptyState(icon: Icons.people_outline, title: 'No users')
           : ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               itemCount: items.length,
               itemBuilder: (context, i) => _UserTile(items[i]),
             ),
@@ -99,7 +101,7 @@ class _AdminsList extends ConsumerWidget {
       return const EmptyState(icon: Icons.shield_outlined, title: 'No admins');
     }
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       itemCount: items.length,
       itemBuilder: (context, i) => _UserTile(items[i]),
     );

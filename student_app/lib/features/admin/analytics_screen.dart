@@ -34,7 +34,8 @@ void _showReport(BuildContext context, AdminAnalytics a) {
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(
-          child: SelectableText(report, style: const TextStyle(fontFamily: 'monospace')),
+          child: SelectableText(report,
+              style: const TextStyle(fontFamily: 'monospace')),
         ),
       ),
       actions: [
@@ -72,9 +73,10 @@ class AnalyticsScreen extends ConsumerWidget {
       body: analytics.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(
-            message: '$e', onRetry: () => ref.invalidate(adminAnalyticsProvider)),
+            message: '$e',
+            onRetry: () => ref.invalidate(adminAnalyticsProvider)),
         data: (a) => ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           children: [
             const _SectionLabel('USER METRICS'),
             const SizedBox(height: 8),
@@ -82,7 +84,8 @@ class AnalyticsScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   _MetricTile('Daily active users', '${a.dailyActiveUsers}'),
-                  _MetricTile('Monthly active users', '${a.monthlyActiveUsers}'),
+                  _MetricTile(
+                      'Monthly active users', '${a.monthlyActiveUsers}'),
                   _MetricTile('Total users', '${a.totalUsers}'),
                   _MetricTile('Publishers', '${a.publisherCount}'),
                 ],
@@ -139,7 +142,8 @@ class _MetricTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(label),
-      trailing: Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+      trailing:
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
     );
   }
 }

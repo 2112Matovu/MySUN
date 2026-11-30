@@ -1,3 +1,4 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,7 +33,8 @@ class BookingsScreen extends ConsumerWidget {
         appBar: AppBar(
           title: const Text('Bookings'),
           bottom: canRespond
-              ? const TabBar(tabs: [Tab(text: 'My rides'), Tab(text: 'Requests')])
+              ? const TabBar(
+                  tabs: [Tab(text: 'My rides'), Tab(text: 'Requests')])
               : null,
         ),
         body: body,
@@ -75,7 +77,7 @@ class _BookingList extends ConsumerWidget {
             ]);
           }
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             itemCount: items.length,
             itemBuilder: (context, i) =>
                 _BookingCard(items[i], incoming: incoming),
@@ -113,10 +115,12 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
   }
 
   Color _statusColor(ThemeData t) => switch (widget.booking.status) {
-        BookingStatus.pending => Colors.orange.shade700,
+        BookingStatus.pending => AppColors.brandSunDeep,
         BookingStatus.accepted => t.colorScheme.primary,
-        BookingStatus.completed => Colors.green.shade700,
-        BookingStatus.declined || BookingStatus.cancelled => t.colorScheme.outline,
+        BookingStatus.completed => AppColors.success,
+        BookingStatus.declined ||
+        BookingStatus.cancelled =>
+          t.colorScheme.outline,
       };
 
   @override
@@ -124,7 +128,9 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
     final theme = Theme.of(context);
     final b = widget.booking;
     final repo = ref.read(bookingRepositoryProvider);
-    final color = _statusColor(theme);
+    final color = ColorScheme.fromSeed(
+            seedColor: _statusColor(theme), brightness: theme.brightness)
+        .primary;
 
     final actions = <Widget>[
       if (!widget.incoming && b.status.isActive)
@@ -142,17 +148,20 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
         ),
       if (widget.incoming && b.status == BookingStatus.pending) ...[
         OutlinedButton(
-          onPressed: _busy ? null : () => _run(() => repo.respond(b.id, 'decline')),
+          onPressed:
+              _busy ? null : () => _run(() => repo.respond(b.id, 'decline')),
           child: const Text('Decline'),
         ),
         FilledButton(
-          onPressed: _busy ? null : () => _run(() => repo.respond(b.id, 'accept')),
+          onPressed:
+              _busy ? null : () => _run(() => repo.respond(b.id, 'accept')),
           child: const Text('Accept'),
         ),
       ],
       if (widget.incoming && b.status == BookingStatus.accepted)
         FilledButton(
-          onPressed: _busy ? null : () => _run(() => repo.respond(b.id, 'complete')),
+          onPressed:
+              _busy ? null : () => _run(() => repo.respond(b.id, 'complete')),
           child: const Text('Mark completed'),
         ),
     ];
@@ -199,12 +208,12 @@ class _BookingCardState extends ConsumerState<_BookingCard> {
                   ? 'As soon as possible'
                   : '${DateFmt.dayLabel(b.requestedTime!)}, ${DateFmt.time(b.requestedTime!)}',
               style: theme.textTheme.labelMedium
-                  ?.copyWith(color: theme.colorScheme.outline),
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
             if (widget.incoming && b.providerName != null)
               Text('For: ${b.providerName}',
                   style: theme.textTheme.labelMedium
-                      ?.copyWith(color: theme.colorScheme.outline)),
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             if (b.note != null) ...[
               const SizedBox(height: 6),
               Text('"${b.note}"',

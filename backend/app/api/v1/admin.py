@@ -14,7 +14,7 @@ from app.schemas.admin import (
     RoleGrantRequest,
     VerifyRequest,
 )
-from app.schemas.content import TransportProvider
+from app.schemas.content import Accommodation, TransportProvider
 from app.schemas.publisher import PublisherSubmission
 from app.schemas.user import Role, UserProfile
 from app.services import audit, usage
@@ -60,6 +60,19 @@ def set_transport_verified(
     unverified. Open to Super Admin and Minor Admin."""
     updated = TableRepo("transport_providers").update(provider_id, {"is_verified": body.is_verified})
     audit.record(admin, "verify_toggle", "transport", provider_id, {"is_verified": body.is_verified})
+    return updated
+
+
+@router.patch("/accommodation/{listing_id}/gazetted", response_model=Accommodation)
+def set_accommodation_gazetted(
+    listing_id: str, body: VerifyRequest, admin: UserProfile = Depends(require_admin_level)
+) -> dict:
+    """Only an admin can confirm university registration after checking it."""
+    updated = TableRepo("accommodation_listings").update(
+        listing_id, {"is_gazetted": body.is_verified, "updated_at": datetime.now(timezone.utc).isoformat()}
+    )
+    audit.record(admin, "verify_toggle", "accommodation", listing_id,
+                 {"is_gazetted": body.is_verified})
     return updated
 
 

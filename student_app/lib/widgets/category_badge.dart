@@ -11,14 +11,17 @@ class CategoryBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = categoryColor(category);
+    final scheme = Theme.of(context).colorScheme;
+    final categoryScheme = ColorScheme.fromSeed(
+        seedColor: categoryColor(category), brightness: scheme.brightness);
+    final color = categoryScheme.onSecondaryContainer;
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: compact ? 8 : 10,
         vertical: compact ? 3 : 5,
       ),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        color: categoryScheme.secondaryContainer,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(

@@ -19,6 +19,8 @@ class NotificationsScreen extends ConsumerWidget {
         if (n.relatedId != null) context.push('/event/${n.relatedId}');
       case 'transport':
         context.push('/bus-schedule');
+      case 'accommodation':
+        if (n.relatedId != null) context.push('/accommodation/${n.relatedId}');
     }
   }
 
@@ -53,7 +55,8 @@ class NotificationsScreen extends ConsumerWidget {
             return const EmptyState(
               icon: Icons.notifications_off_outlined,
               title: 'No notifications',
-              message: 'Alerts about announcements, events and buses land here.',
+              message:
+                  'Alerts about announcements, events and buses land here.',
             );
           }
           return RefreshIndicator(

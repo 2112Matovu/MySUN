@@ -1,3 +1,5 @@
+import 'package:mysun_app/widgets/campus_identity_panel.dart';
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,14 +29,13 @@ class PublisherDashboardScreen extends ConsumerWidget {
           await ref.read(publisherSubmissionsProvider.future);
         },
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           children: [
-            Text('Welcome back, ${user.name}!',
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            Text('Publisher${user.faculty != null ? " — ${user.faculty}" : ""}',
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: theme.colorScheme.outline)),
+            CampusIdentityPanel(
+                title: 'Welcome back, ${user.name}!',
+                subtitle:
+                    'Publisher${user.faculty != null ? " — ${user.faculty}" : ""}',
+                icon: Icons.edit_note_rounded),
             const SizedBox(height: 20),
             Text('RECENT SUBMISSIONS',
                 style: theme.textTheme.labelSmall?.copyWith(
@@ -132,9 +133,9 @@ class _SubmissionTile extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Remove this listing?'),
-        content: Text(
-            '"${submission.title}" will be taken down immediately. This '
-            "can't be undone."),
+        content:
+            Text('"${submission.title}" will be taken down immediately. This '
+                "can't be undone."),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -163,16 +164,15 @@ class _SubmissionTile extends ConsumerWidget {
     try {
       switch (action) {
         case 'move':
-          final when = await pickFutureDateTime(context,
-              initial: submission.publishAt);
+          final when =
+              await pickFutureDateTime(context, initial: submission.publishAt);
           if (when == null) return;
           await rescheduleMyContent(ref, submission, when);
-          messenger.showSnackBar(SnackBar(
-              content: Text('Moved to ${describeSchedule(when)}')));
+          messenger.showSnackBar(
+              SnackBar(content: Text('Moved to ${describeSchedule(when)}')));
         case 'now':
           await rescheduleMyContent(ref, submission, null);
-          messenger.showSnackBar(
-              const SnackBar(content: Text('Published')));
+          messenger.showSnackBar(const SnackBar(content: Text('Published')));
         case 'cancel':
           await removeMyContent(ref, submission);
           messenger.showSnackBar(
@@ -192,10 +192,18 @@ class _SubmissionTile extends ConsumerWidget {
         submission.type == SubmissionType.transport;
     final isScheduled = submission.status == SubmissionStatus.scheduled;
     final (icon, color, label) = switch (submission.status) {
-      SubmissionStatus.scheduled => (Icons.schedule, Colors.orange, 'Scheduled'),
-      SubmissionStatus.published => (Icons.check_circle, Colors.green, 'Live'),
-      SubmissionStatus.removed => (Icons.cancel, Colors.red, 'Removed'),
-      SubmissionStatus.draft => (Icons.edit_note, Colors.grey, 'Draft'),
+      SubmissionStatus.scheduled => (
+          Icons.schedule,
+          AppColors.brandSunDeep,
+          'Scheduled'
+        ),
+      SubmissionStatus.published => (
+          Icons.check_circle,
+          AppColors.success,
+          'Live'
+        ),
+      SubmissionStatus.removed => (Icons.cancel, AppColors.danger, 'Removed'),
+      SubmissionStatus.draft => (Icons.edit_note, AppColors.neutral, 'Draft'),
     };
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
@@ -228,8 +236,8 @@ class _SubmissionTile extends ConsumerWidget {
           _ => null,
         },
         onTap: isDraft
-            ? () => context.push(_routeByType[submission.type]!,
-                extra: submission)
+            ? () =>
+                context.push(_routeByType[submission.type]!, extra: submission)
             : null,
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -51,7 +52,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   late TimeOfDay? _startTime = _form?['startHour'] == null
       ? null
       : TimeOfDay(
-          hour: _form!['startHour'] as int, minute: _form!['startMinute'] as int);
+          hour: _form!['startHour'] as int,
+          minute: _form!['startMinute'] as int);
   late TimeOfDay? _endTime = _form?['endHour'] == null
       ? null
       : TimeOfDay(
@@ -200,14 +202,15 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
       ? 'Select date'
       : '${_startDate!.day}/${_startDate!.month}/${_startDate!.year}';
 
-  String _fmtTime(TimeOfDay? t) => t == null ? 'Select time' : t.format(context);
+  String _fmtTime(TimeOfDay? t) =>
+      t == null ? 'Select time' : t.format(context);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Create Event')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
@@ -298,7 +301,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
                       right: 6,
                       child: IconButton.filled(
                         style: IconButton.styleFrom(
-                            backgroundColor: Colors.black54),
+                            backgroundColor: AppColors.imageScrim),
                         onPressed: () => setState(() => _imageUrl = null),
                         icon: const Icon(Icons.close, size: 18),
                       ),
@@ -315,7 +318,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.add_photo_alternate_outlined),
-                label: Text(_imageUrl == null ? 'Event Image' : 'Replace Image'),
+                label:
+                    Text(_imageUrl == null ? 'Event Image' : 'Replace Image'),
               ),
               const SizedBox(height: 8),
               SchedulePicker(
@@ -336,11 +340,13 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
                     child: FilledButton(
                       onPressed: _saving ? null : () => _save(submit: true),
                       child: _saving
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
                             )
                           : Text(_publishAt == null ? 'Publish' : 'Schedule'),
                     ),

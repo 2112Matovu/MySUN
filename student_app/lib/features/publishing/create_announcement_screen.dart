@@ -1,3 +1,4 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -135,12 +136,14 @@ class _CreateAnnouncementScreenState
     if (!_formKey.currentState!.validate()) return;
     if (submit && _hasExpiry && _expiryDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pick an expiry date, or turn expiry off')),
+        const SnackBar(
+            content: Text('Pick an expiry date, or turn expiry off')),
       );
       return;
     }
     if (submit && _publishAt != null) {
-      if (_publishAt!.isBefore(DateTime.now().add(const Duration(minutes: 1)))) {
+      if (_publishAt!
+          .isBefore(DateTime.now().add(const Duration(minutes: 1)))) {
         _toast('That time has passed. Pick a new one or publish now.');
         return;
       }
@@ -208,7 +211,7 @@ class _CreateAnnouncementScreenState
     return Scaffold(
       appBar: AppBar(title: const Text('Create Announcement')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
@@ -304,7 +307,7 @@ class _CreateAnnouncementScreenState
                       right: 6,
                       child: IconButton.filled(
                         style: IconButton.styleFrom(
-                            backgroundColor: Colors.black54),
+                            backgroundColor: AppColors.imageScrim),
                         onPressed: () => setState(() => _imageUrl = null),
                         icon: const Icon(Icons.close, size: 18),
                       ),
@@ -342,11 +345,13 @@ class _CreateAnnouncementScreenState
                     child: FilledButton(
                       onPressed: _saving ? null : () => _save(submit: true),
                       child: _saving
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
                             )
                           : Text(_publishAt == null ? 'Publish' : 'Schedule'),
                     ),

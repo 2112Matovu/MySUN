@@ -88,7 +88,7 @@ class DraftsScreen extends ConsumerWidget {
               );
             }
             return ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               itemCount: items.length,
               itemBuilder: (context, i) {
                 final draft = items[i];
@@ -96,7 +96,8 @@ class DraftsScreen extends ConsumerWidget {
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
                     leading: Icon(_iconByType[draft.type]),
-                    title: Text(draft.title.isEmpty ? '(Untitled)' : draft.title),
+                    title:
+                        Text(draft.title.isEmpty ? '(Untitled)' : draft.title),
                     subtitle: Text(
                         '${_labelByType[draft.type]} • saved ${DateFmt.relative(draft.updatedAt)}'),
                     trailing: IconButton(

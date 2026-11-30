@@ -38,7 +38,7 @@ class MinorAdminManagementScreen extends ConsumerWidget {
             );
           }
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             children: [
               Text('Active Minor Admins: ${items.length}',
                   style: Theme.of(context)
@@ -46,7 +46,8 @@ class MinorAdminManagementScreen extends ConsumerWidget {
                       .titleMedium
                       ?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
-              for (var i = 0; i < items.length; i++) _MinorAdminCard(items[i], i),
+              for (var i = 0; i < items.length; i++)
+                _MinorAdminCard(items[i], i),
             ],
           );
         },
@@ -72,7 +73,8 @@ class _MinorAdminCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(user.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(user.name,
+                style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text('Moderation actions: $actions'),
             Text('Last active: ${(index + 1) * 20} mins ago'),

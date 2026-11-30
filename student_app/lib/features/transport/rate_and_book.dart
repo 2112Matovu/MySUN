@@ -1,3 +1,4 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,10 +34,7 @@ class _RateDialogState extends ConsumerState<_RateDialog> {
   @override
   void initState() {
     super.initState();
-    ref
-        .read(transportRepositoryProvider)
-        .myRating(widget.rider.id)
-        .then((v) {
+    ref.read(transportRepositoryProvider).myRating(widget.rider.id).then((v) {
       if (mounted && v != null && _stars == 0) setState(() => _stars = v);
     }).catchError((_) {});
   }
@@ -71,17 +69,19 @@ class _RateDialogState extends ConsumerState<_RateDialog> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
             children: [
               for (var i = 1; i <= 5; i++)
                 IconButton(
                   tooltip: '$i star${i == 1 ? '' : 's'}',
                   onPressed: _saving ? null : () => setState(() => _stars = i),
                   icon: Icon(
-                    i <= _stars ? Icons.star_rounded : Icons.star_border_rounded,
+                    i <= _stars
+                        ? Icons.star_rounded
+                        : Icons.star_border_rounded,
                     size: 34,
-                    color: Colors.amber.shade600,
+                    color: AppColors.brandSunDeep,
                   ),
                 ),
             ],
@@ -155,7 +155,8 @@ class _BookingSheetState extends ConsumerState<_BookingSheet> {
     if (date == null || !mounted) return;
     final time = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay.fromDateTime(_when ?? now.add(const Duration(minutes: 30))),
+      initialTime:
+          TimeOfDay.fromDateTime(_when ?? now.add(const Duration(minutes: 30))),
     );
     if (time == null) return;
     final picked =

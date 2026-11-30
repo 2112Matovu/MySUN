@@ -16,12 +16,13 @@ class AnnouncementCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final saved = ref.watch(bookmarksProvider).contains(announcement.bookmarkKey);
+    final saved =
+        ref.watch(bookmarksProvider).contains(announcement.bookmarkKey);
     final hasImage =
         announcement.imageUrl != null && announcement.imageUrl!.isNotEmpty;
 
     return Card(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: InkWell(
         onTap: () => context.push('/announcement/${announcement.id}'),
         child: Column(
@@ -34,22 +35,24 @@ class AnnouncementCard extends ConsumerWidget {
                 height: 150,
               ),
             Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       CategoryBadge(announcement.category, compact: true),
                       if (announcement.isImportant) ...[
                         const SizedBox(width: 6),
                         _ImportantTag(theme: theme),
                       ],
-                      const Spacer(),
                       Text(
                         DateFmt.relative(announcement.publishedAt),
-                        style: theme.textTheme.labelSmall
-                            ?.copyWith(color: theme.colorScheme.outline),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -75,13 +78,13 @@ class AnnouncementCard extends ConsumerWidget {
                   Row(
                     children: [
                       Icon(Icons.verified_outlined,
-                          size: 14, color: theme.colorScheme.outline),
+                          size: 14, color: theme.colorScheme.onSurfaceVariant),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           announcement.publisherName,
-                          style: theme.textTheme.labelSmall
-                              ?.copyWith(color: theme.colorScheme.outline),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -91,7 +94,7 @@ class AnnouncementCard extends ConsumerWidget {
                             .read(bookmarksProvider.notifier)
                             .toggle(announcement.bookmarkKey),
                         child: Padding(
-                          padding: const EdgeInsets.all(4),
+                          padding: const EdgeInsets.all(14),
                           child: Icon(
                             saved
                                 ? Icons.bookmark
@@ -99,7 +102,7 @@ class AnnouncementCard extends ConsumerWidget {
                             size: 20,
                             color: saved
                                 ? theme.colorScheme.primary
-                                : theme.colorScheme.outline,
+                                : theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),

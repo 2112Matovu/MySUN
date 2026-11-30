@@ -36,7 +36,8 @@ class BookmarksScreen extends ConsumerWidget {
                   ? const EmptyState(
                       icon: Icons.bookmark_border,
                       title: 'No saved announcements',
-                      message: 'Tap the bookmark on any announcement to keep it '
+                      message:
+                          'Tap the bookmark on any announcement to keep it '
                           'here.',
                     )
                   : ListView.builder(

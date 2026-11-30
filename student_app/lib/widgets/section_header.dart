@@ -7,7 +7,7 @@ class SectionHeader extends StatelessWidget {
     required this.title,
     this.actionLabel,
     this.onAction,
-    this.padding = const EdgeInsets.fromLTRB(16, 20, 16, 8),
+    this.padding = const EdgeInsets.fromLTRB(20, 24, 20, 12),
   });
 
   final String title;
@@ -26,12 +26,15 @@ class SectionHeader extends StatelessWidget {
               title,
               style: Theme.of(context)
                   .textTheme
-                  .titleMedium
+                  .titleLarge
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           if (actionLabel != null && onAction != null)
-            TextButton(onPressed: onAction, child: Text(actionLabel!)),
+            Flexible(
+                child: TextButton(
+                    onPressed: onAction,
+                    child: Text(actionLabel!, textAlign: TextAlign.end))),
         ],
       ),
     );

@@ -55,18 +55,18 @@ class _Fallback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = categoryColor(category);
+    final scheme = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [color.withValues(alpha: 0.85), color.withValues(alpha: 0.55)],
+          colors: [scheme.primaryContainer, scheme.secondaryContainer],
         ),
       ),
       child: Center(
         child: Icon(categoryIcon(category),
-            size: 44, color: Colors.white.withValues(alpha: 0.9)),
+            size: 44, color: scheme.onPrimaryContainer),
       ),
     );
   }
@@ -79,7 +79,7 @@ class _Shimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: categoryColor(category).withValues(alpha: 0.15),
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
     );
   }
 }

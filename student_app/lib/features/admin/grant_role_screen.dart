@@ -62,7 +62,7 @@ class _GrantRoleScreenState extends ConsumerState<GrantRoleScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Grant Access')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: [
           TextField(
             controller: _search,
@@ -129,11 +129,12 @@ class _GrantRoleScreenState extends ConsumerState<GrantRoleScreen> {
             FilledButton(
               onPressed: _saving ? null : _grant,
               child: _saving
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2,
+                          color: Theme.of(context).colorScheme.onPrimary),
                     )
                   : const Text('Grant Access'),
             ),

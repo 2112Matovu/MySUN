@@ -50,17 +50,7 @@ class HomeScreen extends ConsumerWidget {
             SliverAppBar(
               floating: true,
               titleSpacing: 16,
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${_greeting()},',
-                      style: theme.textTheme.labelMedium
-                          ?.copyWith(color: theme.colorScheme.outline)),
-                  Text(user.name.split(' ').first,
-                      style: theme.textTheme.titleLarge
-                          ?.copyWith(fontWeight: FontWeight.w800)),
-                ],
-              ),
+              title: Text('MySun', style: theme.textTheme.titleLarge),
               actions: [
                 IconButton(
                   tooltip: 'Search',
@@ -86,7 +76,7 @@ class HomeScreen extends ConsumerWidget {
                   child: GestureDetector(
                     onTap: () => context.push('/profile'),
                     child: CircleAvatar(
-                      radius: 18,
+                      radius: 24,
                       backgroundColor: theme.colorScheme.primaryContainer,
                       child: Text(
                         user.initials,
@@ -100,6 +90,37 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
               ],
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(28)),
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                            Text('${_greeting()},',
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                    color:
+                                        theme.colorScheme.onPrimaryContainer)),
+                            const SizedBox(height: 4),
+                            Text(user.name.split(' ').first,
+                                style: theme.textTheme.headlineLarge?.copyWith(
+                                    color:
+                                        theme.colorScheme.onPrimaryContainer)),
+                          ])),
+                      const SizedBox(width: 12),
+                      Icon(Icons.wb_sunny_rounded,
+                          size: 40,
+                          color: theme.colorScheme.onPrimaryContainer),
+                    ]),
+              ),
             ),
             const SliverToBoxAdapter(child: _QuickStatusRow()),
             SliverToBoxAdapter(
@@ -202,7 +223,7 @@ class _QuickStatusRow extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider);
 
     return SizedBox(
-      height: 96,
+      height: 64 + 76 * MediaQuery.textScalerOf(context).scale(1),
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -267,9 +288,9 @@ class _StatusCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 190,
+        width: 196,
         margin: const EdgeInsets.only(right: 10),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: theme.cardColor,
           borderRadius: BorderRadius.circular(16),
@@ -286,7 +307,7 @@ class _StatusCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(label,
                     style: theme.textTheme.labelSmall
-                        ?.copyWith(color: theme.colorScheme.outline)),
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               ],
             ),
             Column(
@@ -303,7 +324,7 @@ class _StatusCard extends StatelessWidget {
                   Text(
                     sub,
                     style: theme.textTheme.labelSmall
-                        ?.copyWith(color: theme.colorScheme.outline),
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

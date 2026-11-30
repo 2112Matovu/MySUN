@@ -28,7 +28,7 @@ class CampusServicesSection extends ConsumerWidget {
         slivers: [
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 44,
+              height: 32 + 48 * MediaQuery.textScalerOf(context).scale(1),
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
@@ -124,7 +124,7 @@ class _ServiceCard extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 15, color: theme.colorScheme.outline),
+              Icon(icon, size: 15, color: theme.colorScheme.onSurfaceVariant),
               const SizedBox(width: 6),
               Expanded(child: Text(text, style: theme.textTheme.bodySmall)),
             ],
@@ -132,17 +132,17 @@ class _ServiceCard extends ConsumerWidget {
         );
 
     return Card(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  width: 44,
-                  height: 44,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
@@ -159,8 +159,8 @@ class _ServiceCard extends ConsumerWidget {
                           style: theme.textTheme.titleSmall
                               ?.copyWith(fontWeight: FontWeight.w700)),
                       Text(service.category.label,
-                          style: theme.textTheme.labelSmall
-                              ?.copyWith(color: theme.colorScheme.outline)),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -185,8 +185,8 @@ class _ServiceCard extends ConsumerWidget {
             if (service.description != null)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
-                child:
-                    Text(service.description!, style: theme.textTheme.bodyMedium),
+                child: Text(service.description!,
+                    style: theme.textTheme.bodyMedium),
               ),
             if (service.location != null)
               line(Icons.place_outlined, service.location!),

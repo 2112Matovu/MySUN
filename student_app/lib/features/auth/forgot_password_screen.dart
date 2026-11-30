@@ -1,3 +1,4 @@
+import 'package:mysun_app/widgets/sun_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -62,6 +63,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        const SunMark(icon: Icons.lock_reset_outlined),
+                        const SizedBox(height: 24),
                         const Text(
                           "Enter your account email and we'll send you a "
                           'reset link.',
@@ -80,11 +83,14 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                         FilledButton(
                           onPressed: _sending ? null : _submit,
                           child: _sending
-                              ? const SizedBox(
+                              ? SizedBox(
                                   width: 20,
                                   height: 20,
                                   child: CircularProgressIndicator(
-                                      strokeWidth: 2, color: Colors.white),
+                                      strokeWidth: 2,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary),
                                 )
                               : const Text('Send reset link'),
                         ),

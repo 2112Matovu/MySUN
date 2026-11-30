@@ -16,33 +16,37 @@ class BusScheduleTile extends StatelessWidget {
     final suspended = !schedule.isActive;
 
     return Card(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Column(
-              children: [
-                Text(
-                  schedule.departureTime,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: suspended
-                        ? theme.colorScheme.outline
-                        : theme.colorScheme.primary,
+            Flexible(
+              flex: 2,
+              child: Column(
+                children: [
+                  Text(
+                    schedule.departureTime,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: suspended
+                          ? theme.colorScheme.onSurfaceVariant
+                          : theme.colorScheme.primary,
+                    ),
                   ),
-                ),
-                Text(
-                  suspended ? 'suspended' : 'in ${DateFmt.countdown(until)}',
-                  style: theme.textTheme.labelSmall
-                      ?.copyWith(color: theme.colorScheme.outline),
-                ),
-              ],
+                  Text(
+                    suspended ? 'suspended' : 'in ${DateFmt.countdown(until)}',
+                    style: theme.textTheme.labelSmall
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(width: 14),
             Container(width: 1, height: 42, color: theme.dividerColor),
             const SizedBox(width: 14),
             Expanded(
+              flex: 3,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -54,13 +58,15 @@ class BusScheduleTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${schedule.departurePoint}  →  ${schedule.destination}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
-                  Row(
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
                     children: [
                       _Tag(schedule.operatingDays),
                       if (schedule.estimatedDurationMinutes != null) ...[
@@ -74,7 +80,7 @@ class BusScheduleTile extends StatelessWidget {
                     Text(
                       schedule.notes!,
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                         fontStyle: FontStyle.italic,
                       ),
                     ),

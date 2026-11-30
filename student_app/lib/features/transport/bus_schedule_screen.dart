@@ -64,7 +64,8 @@ class _BusScheduleScreenState extends ConsumerState<BusScheduleScreen> {
                   child: ListView(
                     padding: const EdgeInsets.only(top: 4, bottom: 24),
                     children: [
-                      _SectionLabel('Upcoming today & tomorrow (${items.length})'),
+                      _SectionLabel(
+                          'Upcoming today & tomorrow (${items.length})'),
                       for (final BusSchedule s in items) BusScheduleTile(s),
                     ],
                   ),

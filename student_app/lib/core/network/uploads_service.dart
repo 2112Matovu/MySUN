@@ -20,6 +20,15 @@ class UploadsService {
     return _picker.pickImage(source: source, maxWidth: 1600, imageQuality: 85);
   }
 
+  /// Several photos from the gallery in one go (listings with a photo tour).
+  Future<List<XFile>> pickImages({int? limit}) {
+    return _picker.pickMultiImage(
+        maxWidth: 1600,
+        imageQuality: 85,
+        // The picker rejects a limit below 2; callers trim the result anyway.
+        limit: limit != null && limit >= 2 ? limit : null);
+  }
+
   Future<String> upload(XFile file) async {
     try {
       final bytes = await file.readAsBytes();

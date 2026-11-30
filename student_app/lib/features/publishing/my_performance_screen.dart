@@ -1,3 +1,4 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,7 +42,7 @@ class MyPerformanceScreen extends ConsumerWidget {
         data: (p) => RefreshIndicator(
           onRefresh: () async => ref.invalidate(publisherPerformanceProvider),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             children: [
               _SectionLabel('OVERVIEW', theme),
               const SizedBox(height: 8),
@@ -49,17 +50,23 @@ class MyPerformanceScreen extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: _StatCard(
-                        label: 'Live', value: '${p.published}', color: Colors.green),
+                        label: 'Live',
+                        value: '${p.published}',
+                        color: AppColors.success),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: _StatCard(
-                        label: 'Drafts', value: '${p.drafts}', color: Colors.grey),
+                        label: 'Drafts',
+                        value: '${p.drafts}',
+                        color: AppColors.neutral),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: _StatCard(
-                        label: 'Removed', value: '${p.removed}', color: Colors.red),
+                        label: 'Removed',
+                        value: '${p.removed}',
+                        color: AppColors.danger),
                   ),
                 ],
               ),
@@ -74,7 +81,8 @@ class MyPerformanceScreen extends ConsumerWidget {
                         leading: Icon(_typeIcons[t]),
                         title: Text(_typeLabels[t]!),
                         trailing: Text('${p.byType[t] ?? 0}',
-                            style: const TextStyle(fontWeight: FontWeight.w700)),
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w700)),
                       ),
                   ],
                 ),
@@ -94,7 +102,8 @@ class MyPerformanceScreen extends ConsumerWidget {
                     ListTile(
                       leading: const Icon(Icons.trending_up),
                       title: const Text('Engagement rate'),
-                      trailing: Text('${p.engagementPercent.toStringAsFixed(1)}%',
+                      trailing: Text(
+                          '${p.engagementPercent.toStringAsFixed(1)}%',
                           style: const TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ],
@@ -105,7 +114,7 @@ class MyPerformanceScreen extends ConsumerWidget {
                 'Views count announcement and event openings. Engagement is the '
                 'share of views that ended in a bookmark or registration.',
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.outline),
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 24),
             ],
@@ -132,7 +141,8 @@ class _SectionLabel extends StatelessWidget {
 }
 
 class _StatCard extends StatelessWidget {
-  const _StatCard({required this.label, required this.value, required this.color});
+  const _StatCard(
+      {required this.label, required this.value, required this.color});
   final String label;
   final String value;
   final Color color;
@@ -146,7 +156,12 @@ class _StatCard extends StatelessWidget {
           children: [
             Text(value,
                 style: TextStyle(
-                    fontSize: 24, fontWeight: FontWeight.w800, color: color)),
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    color: ColorScheme.fromSeed(
+                            seedColor: color,
+                            brightness: Theme.of(context).brightness)
+                        .primary)),
             const SizedBox(height: 4),
             Text(label, style: Theme.of(context).textTheme.labelMedium),
           ],

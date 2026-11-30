@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:mysun_app/core/utils/date_fmt.dart';
 import 'package:mysun_app/data/models/publisher_submission.dart';
@@ -35,7 +36,7 @@ class ModerationQueueScreen extends ConsumerWidget {
               );
             }
             return ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               children: [
                 Text(
                   'Everything below is already live. Remove anything that '
@@ -87,8 +88,8 @@ class _QueueTile extends ConsumerWidget {
               child: const Text('Cancel')),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            style:
-                FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.error),
             child: const Text('Remove'),
           ),
         ],
@@ -136,6 +137,17 @@ class _QueueTile extends ConsumerWidget {
                     .bodySmall
                     ?.copyWith(color: Theme.of(context).colorScheme.outline)),
             const SizedBox(height: 12),
+            if (submission.type == SubmissionType.accommodation &&
+                submission.contentId != null)
+              SizedBox(
+                width: double.infinity,
+                child: TextButton.icon(
+                  onPressed: () => context.push(
+                      '/accommodation/${submission.contentId}'),
+                  icon: const Icon(Icons.open_in_new),
+                  label: const Text('Inspect listing / registration'),
+                ),
+              ),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -143,7 +155,8 @@ class _QueueTile extends ConsumerWidget {
                 icon: Icon(Icons.remove_circle_outline,
                     color: Theme.of(context).colorScheme.error),
                 label: Text('Reject (Remove)',
-                    style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error)),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Theme.of(context).colorScheme.error),
                 ),

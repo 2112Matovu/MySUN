@@ -1,3 +1,4 @@
+import 'package:mysun_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +20,7 @@ class EventCard extends ConsumerWidget {
     final saved = ref.watch(bookmarksProvider).contains(event.bookmarkKey);
 
     return Card(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: InkWell(
         onTap: () => context.push('/event/${event.id}'),
         child: Column(
@@ -33,19 +34,21 @@ class EventCard extends ConsumerWidget {
                   height: 132,
                 ),
                 Positioned(
-                  left: 10,
-                  top: 10,
-                  child: CategoryBadge(event.category, compact: true),
-                ),
-                Positioned(
-                  right: 10,
-                  top: 10,
-                  child: _CountdownPill(event: event),
-                ),
+                    left: 12,
+                    right: 12,
+                    top: 12,
+                    child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.spaceBetween,
+                        children: [
+                          CategoryBadge(event.category, compact: true),
+                          _CountdownPill(event: event)
+                        ])),
               ],
             ),
             Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -70,8 +73,8 @@ class EventCard extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           'By ${event.organizerName}',
-                          style: theme.textTheme.labelSmall
-                              ?.copyWith(color: theme.colorScheme.outline),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -81,7 +84,7 @@ class EventCard extends ConsumerWidget {
                             .read(bookmarksProvider.notifier)
                             .toggle(event.bookmarkKey),
                         child: Padding(
-                          padding: const EdgeInsets.all(4),
+                          padding: const EdgeInsets.all(14),
                           child: Icon(
                             saved
                                 ? Icons.bookmark
@@ -89,7 +92,7 @@ class EventCard extends ConsumerWidget {
                             size: 20,
                             color: saved
                                 ? theme.colorScheme.primary
-                                : theme.colorScheme.outline,
+                                : theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),
@@ -115,7 +118,7 @@ class _MetaRow extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(icon, size: 15, color: theme.colorScheme.outline),
+        Icon(icon, size: 15, color: theme.colorScheme.onSurfaceVariant),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
@@ -141,18 +144,18 @@ class _CountdownPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.55),
+        color: AppColors.imageScrim,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.timelapse, size: 12, color: Colors.white),
+          const Icon(Icons.timelapse, size: 12, color: AppColors.onImage),
           const SizedBox(width: 4),
           Text(
             label,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.onImage,
               fontSize: 11,
               fontWeight: FontWeight.w700,
             ),

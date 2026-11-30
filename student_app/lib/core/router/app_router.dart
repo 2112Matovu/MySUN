@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:mysun_app/data/models/accommodation_listing.dart';
 import 'package:mysun_app/data/models/user_role.dart';
 import 'package:mysun_app/features/admin/admin_dashboard_screen.dart';
 import 'package:mysun_app/features/admin/analytics_screen.dart';
@@ -201,6 +202,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/publish/new-accommodation',
         builder: (context, state) => CreateAccommodationScreen(
             draft: state.extra as PublisherSubmission?),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/publish/edit-accommodation',
+        builder: (context, state) => CreateAccommodationScreen(
+            existing: state.extra as AccommodationListing),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,

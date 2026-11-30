@@ -109,7 +109,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             maxLines: 1, overflow: TextOverflow.ellipsis),
                         subtitle: Text(
                             '${DateFmt.dayLabel(e.dateTime)} • ${e.venue}',
-                            maxLines: 1, overflow: TextOverflow.ellipsis),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
                         onTap: () => context.push('/event/${e.id}'),
                       ),
                     _GroupHeader('Accommodation', r.accommodation.length),

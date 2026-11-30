@@ -70,8 +70,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       ));
     } catch (_) {}
     if (!opened) {
-      messenger.showSnackBar(const SnackBar(
-          content: Text("Couldn't open your calendar app.")));
+      messenger.showSnackBar(
+          const SnackBar(content: Text("Couldn't open your calendar app.")));
     }
   }
 
@@ -116,7 +116,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -163,8 +163,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                               ?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 8),
                       Text(event.description,
-                          style:
-                              theme.textTheme.bodyLarge?.copyWith(height: 1.55)),
+                          style: theme.textTheme.bodyLarge
+                              ?.copyWith(height: 1.55)),
                       const SizedBox(height: 24),
                       Container(
                         padding: const EdgeInsets.all(14),
@@ -199,9 +199,11 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       ),
       bottomSheet: async.maybeWhen(
         data: (event) {
-          final registered =
-              ref.watch(myRegistrationsProvider).valueOrNull?.contains(event.id) ??
-                  false;
+          final registered = ref
+                  .watch(myRegistrationsProvider)
+                  .valueOrNull
+                  ?.contains(event.id) ??
+              false;
           final full = event.capacity != null &&
               event.registeredCount >= event.capacity! &&
               !registered;
@@ -250,7 +252,7 @@ class _InfoRow extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w600)),
                 Text(subtitle,
                     style: theme.textTheme.labelSmall
-                        ?.copyWith(color: theme.colorScheme.outline)),
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               ],
             ),
           ),
@@ -276,11 +278,10 @@ class _CapacityBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('$registered registered',
-                style: theme.textTheme.labelMedium),
+            Text('$registered registered', style: theme.textTheme.labelMedium),
             Text('$capacity capacity',
                 style: theme.textTheme.labelSmall
-                    ?.copyWith(color: theme.colorScheme.outline)),
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ],
         ),
         const SizedBox(height: 6),
@@ -369,8 +370,7 @@ class _ActionBar extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: FilledButton.icon(
-              onPressed:
-                  (event.isPast || full || busy) ? null : onRegister,
+              onPressed: (event.isPast || full || busy) ? null : onRegister,
               icon: Icon(registered ? Icons.event_busy : Icons.how_to_reg),
               label: Text(full
                   ? 'Event full'

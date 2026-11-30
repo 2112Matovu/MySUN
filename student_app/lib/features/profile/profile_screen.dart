@@ -24,8 +24,13 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Profile & settings')),
       body: ListView(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
+          Container(
+            margin: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: theme.colorScheme.outlineVariant)),
             child: Row(
               children: [
                 CircleAvatar(
@@ -49,12 +54,12 @@ class ProfileScreen extends ConsumerWidget {
                           style: theme.textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.w800)),
                       Text(user.email,
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: theme.colorScheme.outline)),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant)),
                       if (user.faculty != null)
                         Text(user.faculty!,
-                            style: theme.textTheme.bodySmall
-                                ?.copyWith(color: theme.colorScheme.outline)),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -102,7 +107,7 @@ class ProfileScreen extends ConsumerWidget {
             child: Text(
               'Followed categories are highlighted in your feed.',
               style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.outline),
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
           Padding(
@@ -111,8 +116,7 @@ class ProfileScreen extends ConsumerWidget {
               spacing: 8,
               runSpacing: 4,
               children: [
-                for (final c
-                    in announcementCategories.where((c) => c != 'All'))
+                for (final c in announcementCategories.where((c) => c != 'All'))
                   FilterChip(
                     label: Text(c),
                     selected: settings.followedCategories.contains(c),
@@ -125,7 +129,8 @@ class ProfileScreen extends ConsumerWidget {
           const _SectionTitle('About'),
           const ListTile(
             leading: Icon(Icons.info_outline),
-            title: Text('${AppConstants.appName} for ${AppConstants.university}'),
+            title:
+                Text('${AppConstants.appName} for ${AppConstants.university}'),
             subtitle: Text('Version 1.0.0'),
           ),
           ListTile(
@@ -156,7 +161,8 @@ class ProfileScreen extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.security_outlined),
               title: const Text('Two-factor authentication'),
-              subtitle: const Text('Protect this admin account with an authenticator app'),
+              subtitle: const Text(
+                  'Protect this admin account with an authenticator app'),
               onTap: () => _enrollMfa(context, ref),
             ),
           ListTile(
@@ -193,14 +199,17 @@ class ProfileScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('In an authenticator app (Google Authenticator, Authy...), '
+                const Text(
+                    'In an authenticator app (Google Authenticator, Authy...), '
                     'add an account using this key, then enter the 6-digit code it shows.'),
                 const SizedBox(height: 12),
                 SelectableText(enrollment.secret ?? enrollment.uri ?? '',
-                    style: const TextStyle(fontFamily: 'monospace', fontWeight: FontWeight.w700)),
+                    style: const TextStyle(
+                        fontFamily: 'monospace', fontWeight: FontWeight.w700)),
                 if (enrollment.secret != null)
                   TextButton.icon(
-                    onPressed: () => Clipboard.setData(ClipboardData(text: enrollment.secret!)),
+                    onPressed: () => Clipboard.setData(
+                        ClipboardData(text: enrollment.secret!)),
                     icon: const Icon(Icons.copy_outlined),
                     label: const Text('Copy key'),
                   ),
@@ -215,18 +224,22 @@ class ProfileScreen extends ConsumerWidget {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Cancel')),
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: const Text('Cancel')),
             FilledButton(
-                onPressed: () => Navigator.of(ctx).pop(true), child: const Text('Turn on')),
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: const Text('Turn on')),
           ],
         ),
       );
       if (confirmed != true) return;
       await notifier.confirmMfa(enrollment.factorId, code.text);
       messenger.showSnackBar(const SnackBar(
-          content: Text('Two-factor is on. You will be asked for a code each time you sign in.')));
+          content: Text(
+              'Two-factor is on. You will be asked for a code each time you sign in.')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text("Couldn't set up two-factor: $e")));
+      messenger.showSnackBar(
+          SnackBar(content: Text("Couldn't set up two-factor: $e")));
     }
   }
 
@@ -236,9 +249,11 @@ class ProfileScreen extends ConsumerWidget {
       final json = await ref.read(authProvider.notifier).exportMyData();
       await Clipboard.setData(ClipboardData(text: json));
       messenger.showSnackBar(const SnackBar(
-          content: Text('Your data was copied. Paste it into a note or file to keep it.')));
+          content: Text(
+              'Your data was copied. Paste it into a note or file to keep it.')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text("Couldn't export your data: $e")));
+      messenger.showSnackBar(
+          SnackBar(content: Text("Couldn't export your data: $e")));
     }
   }
 
@@ -268,7 +283,8 @@ class ProfileScreen extends ConsumerWidget {
     try {
       await ref.read(authProvider.notifier).deleteAccount();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text("Couldn't delete the account: $e")));
+      messenger.showSnackBar(
+          SnackBar(content: Text("Couldn't delete the account: $e")));
     }
   }
 
@@ -316,7 +332,7 @@ class _Pill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: theme.colorScheme.outline),
+          Icon(icon, size: 14, color: theme.colorScheme.onSurfaceVariant),
           const SizedBox(width: 6),
           Text(text, style: theme.textTheme.labelMedium),
         ],
@@ -330,13 +346,13 @@ class _Pill extends StatelessWidget {
 /// Colours offered as one-tap accents. The first entry is MySun's default.
 const _accentPresets = <(String, Color)>[
   ('Sun', AppColors.brandSun),
-  ('Sky', Color(0xFF2F80ED)),
-  ('Emerald', Color(0xFF1E9E5A)),
-  ('Teal', Color(0xFF00A3A3)),
-  ('Violet', Color(0xFF7C4DFF)),
-  ('Rose', Color(0xFFE91E63)),
-  ('Crimson', Color(0xFFD32F2F)),
-  ('Slate', Color(0xFF455A64)),
+  ('Sky', AppColors.brandSky),
+  ('Emerald', AppColors.success),
+  ('Teal', AppColors.workshops),
+  ('Violet', AppColors.violet),
+  ('Rose', AppColors.rose),
+  ('Crimson', AppColors.crimson),
+  ('Slate', AppColors.slate),
 ];
 
 /// Lets the user recolour the whole app: preset swatches, a custom colour
@@ -353,7 +369,8 @@ class _AccentPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final custom = value != null && !_accentPresets.any((p) => _isSelected(p.$2));
+    final custom =
+        value != null && !_accentPresets.any((p) => _isSelected(p.$2));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -361,7 +378,8 @@ class _AccentPicker extends StatelessWidget {
         children: [
           Text(
             'Pick the colour you want the app to use for buttons, highlights and tabs.',
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -373,17 +391,20 @@ class _AccentPicker extends StatelessWidget {
                   color: color,
                   label: name,
                   selected: _isSelected(color),
-                  onTap: () => onChanged(color == AppColors.brandSun ? null : color),
+                  onTap: () =>
+                      onChanged(color == AppColors.brandSun ? null : color),
                 ),
               _Swatch(
-                color: custom ? value! : theme.colorScheme.surfaceContainerHighest,
+                color:
+                    custom ? value! : theme.colorScheme.surfaceContainerHighest,
                 label: 'Custom',
                 selected: custom,
                 icon: Icons.colorize_outlined,
                 onTap: () async {
                   final picked = await showDialog<Color>(
                     context: context,
-                    builder: (_) => _CustomAccentDialog(initial: value ?? AppColors.brandSun),
+                    builder: (_) => _CustomAccentDialog(
+                        initial: value ?? AppColors.brandSun),
                   );
                   if (picked != null) onChanged(picked);
                 },
@@ -424,7 +445,9 @@ class _Swatch extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final onColor =
-        ThemeData.estimateBrightnessForColor(color) == Brightness.dark ? Colors.white : Colors.black87;
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+            ? AppColors.onImage
+            : AppColors.ink;
     return Semantics(
       button: true,
       selected: selected,
@@ -438,21 +461,27 @@ class _Swatch extends StatelessWidget {
             children: [
               Container(
                 width: 44,
-                height: 44,
+                height: 48,
                 decoration: BoxDecoration(
                   color: color,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: selected ? theme.colorScheme.onSurface : theme.colorScheme.outlineVariant,
+                    color: selected
+                        ? theme.colorScheme.onSurface
+                        : theme.colorScheme.outlineVariant,
                     width: selected ? 3 : 1,
                   ),
                 ),
                 child: selected
                     ? Icon(Icons.check, color: onColor)
-                    : (icon == null ? null : Icon(icon, color: onColor, size: 20)),
+                    : (icon == null
+                        ? null
+                        : Icon(icon, color: onColor, size: 20)),
               ),
               const SizedBox(height: 4),
-              Text(label, style: theme.textTheme.labelSmall, overflow: TextOverflow.ellipsis),
+              Text(label,
+                  style: theme.textTheme.labelSmall,
+                  overflow: TextOverflow.ellipsis),
             ],
           ),
         ),
@@ -483,18 +512,22 @@ class _CustomAccentDialogState extends State<_CustomAccentDialog> {
         children: [
           Container(
             height: 56,
-            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+                color: color, borderRadius: BorderRadius.circular(12)),
           ),
           const SizedBox(height: 12),
           _slider('Colour', _hsv.hue, 360, (v) => _hsv = _hsv.withHue(v)),
-          _slider('Richness', _hsv.saturation, 1, (v) => _hsv = _hsv.withSaturation(v)),
+          _slider('Richness', _hsv.saturation, 1,
+              (v) => _hsv = _hsv.withSaturation(v)),
           _slider('Brightness', _hsv.value, 1, (v) => _hsv = _hsv.withValue(v)),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel')),
         FilledButton(
-          style: FilledButton.styleFrom(minimumSize: const Size(96, 44)),
+          style: FilledButton.styleFrom(minimumSize: const Size(96, 48)),
           onPressed: () => Navigator.of(context).pop(color),
           child: const Text('Use this'),
         ),
@@ -502,7 +535,8 @@ class _CustomAccentDialogState extends State<_CustomAccentDialog> {
     );
   }
 
-  Widget _slider(String label, double value, double max, void Function(double) set) {
+  Widget _slider(
+      String label, double value, double max, void Function(double) set) {
     return Row(
       children: [
         SizedBox(width: 78, child: Text(label)),
@@ -552,7 +586,6 @@ class _ThemeModeSelector extends StatelessWidget {
   }
 }
 
-
 /// One switch per notification category, saved to the server. Moderation
 /// notices about your own content are always delivered.
 class _NotificationCategorySwitches extends ConsumerWidget {
@@ -586,8 +619,9 @@ class _NotificationCategorySwitches extends ConsumerWidget {
               value: p.isOn(c),
               onChanged: (v) async {
                 final messenger = ScaffoldMessenger.of(context);
-                final error =
-                    await ref.read(notificationPrefsProvider.notifier).set(c, v);
+                final error = await ref
+                    .read(notificationPrefsProvider.notifier)
+                    .set(c, v);
                 if (error != null) {
                   messenger.showSnackBar(SnackBar(content: Text(error)));
                 }
@@ -599,7 +633,7 @@ class _NotificationCategorySwitches extends ConsumerWidget {
               'Notices about content you published, such as a removal, are '
               'always sent.',
               style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.outline),
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
         ],
